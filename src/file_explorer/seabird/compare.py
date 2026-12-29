@@ -16,7 +16,14 @@ def get_datcnv_and_xmlcon_pars_mismatch(datcnv=None, xmlcon=None):
     dc = DatCnvPSAfile(datcnv)
     xml = XmlconFile(xmlcon)
 
-    dc_list = [info['name'] for info in dc.get_parameter_info() if info['name'] not in ['Scan Count', 'Pump Status', 'Descent Rate [m/s]']]
+    # Calculated fields do not have a corresponding sensor in XMLCON.
+    non_sensor_fields = {
+        'Time, Elapsed [seconds]',
+        'Scan Count',
+        'Pump Status',
+        'Descent Rate [m/s]',
+    }
+    dc_list = [info['name'] for info in dc.get_parameter_info() if info['name'] not in non_sensor_fields]
     xml_list = [info['name'] for info in xml.sensor_info if info['name'] not in ['NotInUse']]
 
     result = {}
